@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="gutter">20dp</dimen>
+    <dimen name="gap">16dp</dimen>
+    <dimen name="small_gap">8dp</dimen>
+    <dimen name="card_radius">20dp</dimen>
+    <dimen name="button_radius">14dp</dimen>
+    <dimen name="touch">48dp</dimen>
+    <dimen name="button_height">56dp</dimen>
+    <dimen name="title_size">28sp</dimen>
+    <dimen name="body_size">16sp</dimen>
+    <dimen name="caption_size">13sp</dimen>
+</resources>
