@@ -2,6 +2,7 @@ package com.markb.wappushcrash;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -17,7 +18,9 @@ import android.telephony.SmsManager;
 import android.telephony.SubscriptionInfo;
 import android.telephony.SubscriptionManager;
 import android.text.method.ScrollingMovementMethod;
+import android.view.LayoutInflater;
 import android.view.MotionEvent;
+import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -44,14 +47,15 @@ public class MainActivity extends Activity {
     private EditText customHexInput;
     private TextView status;
     private Button repeatBtn;
+    private TextView aboutBtn;
     private List<SubscriptionInfo> subs;
 
     private boolean isRepeating = false;
-    private boolean isBurstMode = false; // New: Burst mode flag
+    private boolean isBurstMode = false;
     private final Handler repeatHandler = new Handler(Looper.getMainLooper());
     private Runnable repeatRunnable;
     private int repeatCount = 0;
-    private int currentSubIndex = 0; // New: for SIM rotation
+    private int currentSubIndex = 0;
 
     private BroadcastReceiver smsSentReceiver;
     private BroadcastReceiver smsDeliveredReceiver;
@@ -66,6 +70,8 @@ public class MainActivity extends Activity {
         profileSpinner = findViewById(R.id.profileSpinner);
         customHexInput = findViewById(R.id.customHexInput);
         status = findViewById(R.id.status);
+        aboutBtn = findViewById(R.id.aboutBtn);
+        
         status.setMovementMethod(new ScrollingMovementMethod());
         status.setOnTouchListener((v, event) -> {
             v.getParent().requestDisallowInterceptTouchEvent(true);
@@ -76,11 +82,23 @@ public class MainActivity extends Activity {
             return false;
         });
 
+        // About Dialog Logic
+        aboutBtn.setOnClickListener(v -> {
+            AlertDialog.Builder builder = new AlertDialog.Builder(MainActivity.this);
+            View dialogView = LayoutInflater.from(MainActivity.this).inflate(R.layout.dialog_about, null);
+            builder.setView(dialogView);
+            AlertDialog dialog = builder.create();
+            if (dialog.getWindow() != null) {
+                dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+            }
+            dialogView.findViewById(R.id.closeBtn).setOnClickListener(view -> dialog.dismiss());
+            dialog.show();
+        });
+
         Button sendBtn = findViewById(R.id.sendBtn);
         repeatBtn = findViewById(R.id.repeatBtn);
 
         sendBtn.setOnClickListener(v -> sendCrashSms());
-        // Long press on REPEAT button enables Burst mode
         repeatBtn.setOnClickListener(v -> toggleRepeat(false));
         repeatBtn.setOnLongClickListener(v -> {
             toggleRepeat(true);
@@ -264,7 +282,7 @@ public class MainActivity extends Activity {
         repeatCount = 0;
         currentSubIndex = 0;
         
-        long interval = isBurstMode ? 50 : 1200; // Burst: 50ms, Normal: 1200ms
+        long interval = isBurstMode ? 50 : 1200;
         repeatBtn.setText(isBurstMode ? "BURST ACTIVE" : "STOP");
 
         setLog("[ >>> " + (isBurstMode ? "BURST" : "REPEAT") + " SIGNAL STREAM ACTIVE <<< ]\n" +
@@ -291,7 +309,6 @@ public class MainActivity extends Activity {
     private int getCurrentSubId() {
         if (subs == null || subs.isEmpty()) return -1;
         if (isBurstMode) {
-            // Rotate SIM in burst mode
             currentSubIndex = (currentSubIndex + 1) % subs.size();
         } else {
             currentSubIndex = senderSpinner.getSelectedItemPosition();
