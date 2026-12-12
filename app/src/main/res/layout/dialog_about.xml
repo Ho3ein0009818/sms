@@ -7,7 +7,6 @@
     android:padding="24dp"
     android:gravity="center_horizontal">
 
-    <!-- Logo (Assuming you have hs_emblem.png) -->
     <ImageView
         android:layout_width="80dp"
         android:layout_height="80dp"
@@ -19,7 +18,7 @@
         style="@style/AppTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="HoSsEiN SMS"
+        android:text="HoSsEiN"
         android:textAlignment="center"/>
 
     <TextView
@@ -44,14 +43,7 @@
         style="@style/AppBody"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Developed by @HOS3IN"
-        android:layout_marginBottom="8dp"/>
-
-    <TextView
-        style="@style/AppBody"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Modified by .RAMIZE1999."
+        android:text="Developed by HoSsEiN"
         android:textColor="@color/text_secondary"
         android:layout_marginBottom="24dp"/>
 
