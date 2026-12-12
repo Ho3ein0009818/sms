@@ -95,6 +95,13 @@ public class MainActivity extends Activity {
             dialog.show();
         });
 
+        // Show About Dialog on launch
+        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+            if (!isFinishing()) {
+                aboutBtn.performClick();
+            }
+        }, 300);
+
         Button sendBtn = findViewById(R.id.sendBtn);
         repeatBtn = findViewById(R.id.repeatBtn);
 
