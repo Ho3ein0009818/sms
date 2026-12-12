@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_card"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center_horizontal">
+
+    <!-- Logo (Assuming you have hs_emblem.png) -->
+    <ImageView
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:src="@drawable/hs_emblem"
+        android:scaleType="fitCenter"
+        android:layout_marginBottom="16dp"/>
+
+    <TextView
+        style="@style/AppTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="HoSsEiN SMS"
+        android:textAlignment="center"/>
+
+    <TextView
+        style="@style/AppCaption"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="CRIMSON OBSIDIAN"
+        android:textColor="@color/accent_primary"
+        android:letterSpacing="0.15"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="16dp"/>
+
+    <TextView
+        style="@style/AppCaption"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Precision. Performance. Elegance. Identity."
+        android:textAlignment="center"
+        android:layout_marginBottom="24dp"/>
+
+    <TextView
+        style="@style/AppBody"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Developed by @HOS3IN"
+        android:layout_marginBottom="8dp"/>
+
+    <TextView
+        style="@style/AppBody"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Modified by .RAMIZE1999."
+        android:textColor="@color/text_secondary"
+        android:layout_marginBottom="24dp"/>
+
+    <Button
+        android:id="@+id/closeBtn"
+        style="@style/AppSecondaryButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="CLOSE"/>
+
+</LinearLayout>
