@@ -42,7 +42,6 @@
                     android:letterSpacing="0.15" />
             </LinearLayout>
 
-            <!-- About Button -->
             <TextView
                 android:id="@+id/aboutBtn"
                 android:layout_width="40dp"
@@ -54,7 +53,6 @@
                 android:textSize="20sp"
                 android:textStyle="italic"
                 android:fontFamily="serif" />
-
         </LinearLayout>
 
         <!-- Target Config Card -->
@@ -81,7 +79,7 @@
                 android:layout_marginTop="12dp"
                 android:background="@drawable/bg_input"
                 android:padding="14dp"
-                android:hint="e.g. 09123456789"
+                android:hint="e.g. 09123456789, 09121112233"
                 android:inputType="phone"
                 android:textColor="@color/text_primary"
                 android:textColorHint="@color/text_secondary"
@@ -148,6 +146,68 @@
                 android:textColor="@color/text_primary"
                 android:textColorHint="@color/text_secondary"
                 android:textSize="@dimen/body_size" />
+
+            <!-- New Controls -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="12dp"
+                android:weightSum="2">
+
+                <EditText
+                    android:id="@+id/delayInput"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:minHeight="@dimen/touch"
+                    android:background="@drawable/bg_input"
+                    android:padding="14dp"
+                    android:hint="Delay (ms)"
+                    android:inputType="number"
+                    android:text="1200"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_secondary"
+                    android:textSize="@dimen/body_size" />
+
+                <EditText
+                    android:id="@+id/maxPacketsInput"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:minHeight="@dimen/touch"
+                    android:background="@drawable/bg_input"
+                    android:padding="14dp"
+                    android:hint="Max Packets (0=Inf)"
+                    android:inputType="number"
+                    android:text="0"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_secondary"
+                    android:textSize="@dimen/body_size" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical">
+
+                <TextView
+                    style="@style/AppBody"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Silent Mode" />
+
+                <android.widget.Switch
+                    android:id="@+id/silentModeSwitch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/text_primary" />
+            </LinearLayout>
         </LinearLayout>
 
         <!-- Action Buttons -->
@@ -156,7 +216,17 @@
             android:layout_height="@dimen/button_height"
             android:layout_marginBottom="@dimen/gap"
             android:orientation="horizontal"
-            android:weightSum="2">
+            android:weightSum="3">
+
+            <Button
+                android:id="@+id/stopBtn"
+                style="@style/AppSecondaryButton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:text="STOP"
+                android:textColor="@color/status_fail" />
 
             <Button
                 android:id="@+id/repeatBtn"
@@ -164,7 +234,8 @@
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:layout_marginEnd="8dp"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
                 android:text="REPEAT" />
 
             <Button
@@ -173,7 +244,7 @@
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:layout_marginStart="8dp"
+                android:layout_marginStart="4dp"
                 android:text="EXECUTE" />
         </LinearLayout>
 
