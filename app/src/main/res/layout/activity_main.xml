@@ -19,6 +19,7 @@
             android:orientation="horizontal"
             android:gravity="center_vertical"
             android:layout_marginBottom="@dimen/gap">
+
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -38,6 +39,7 @@
                     android:textColor="@color/accent_primary"
                     android:letterSpacing="0.15" />
             </LinearLayout>
+
             <TextView
                 android:id="@+id/aboutBtn"
                 android:layout_width="40dp"
@@ -123,6 +125,7 @@
                     android:textColor="@color/text_primary"
                     android:textColorHint="@color/text_secondary"
                     android:textSize="@dimen/body_size" />
+
                 <EditText
                     android:id="@+id/maxPacketsInput"
                     android:layout_width="0dp"
@@ -141,6 +144,51 @@
             </LinearLayout>
         </LinearLayout>
 
+        <!-- SIM Selection Card (Needed by MainActivity) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:layout_marginBottom="@dimen/gap">
+
+            <TextView
+                style="@style/AppCaption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="TRANSMITTER_SIM"
+                android:letterSpacing="0.1" />
+
+            <Spinner
+                android:id="@+id/senderSpinner"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/touch"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_input" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical">
+
+                <TextView
+                    style="@style/AppBody"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Silent Mode" />
+
+                <android.widget.Switch
+                    android:id="@+id/silentModeSwitch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/text_primary" />
+            </LinearLayout>
+        </LinearLayout>
+
         <!-- SMPP Configuration Card -->
         <LinearLayout
             android:layout_width="match_parent"
@@ -149,12 +197,14 @@
             android:orientation="vertical"
             android:padding="20dp"
             android:layout_marginBottom="@dimen/gap">
+
             <TextView
                 style="@style/AppCaption"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="SMPP CONFIGURATION"
                 android:letterSpacing="0.1" />
+
             <EditText
                 android:id="@+id/smppHostInput"
                 android:layout_width="match_parent"
@@ -167,6 +217,7 @@
                 android:textColor="@color/text_primary"
                 android:textColorHint="@color/text_secondary"
                 android:textSize="@dimen/body_size" />
+
             <EditText
                 android:id="@+id/smppPortInput"
                 android:layout_width="match_parent"
@@ -180,6 +231,7 @@
                 android:textColor="@color/text_primary"
                 android:textColorHint="@color/text_secondary"
                 android:textSize="@dimen/body_size" />
+
             <EditText
                 android:id="@+id/smppSystemIdInput"
                 android:layout_width="match_parent"
@@ -192,6 +244,7 @@
                 android:textColor="@color/text_primary"
                 android:textColorHint="@color/text_secondary"
                 android:textSize="@dimen/body_size" />
+
             <EditText
                 android:id="@+id/smppPasswordInput"
                 android:layout_width="match_parent"
@@ -214,6 +267,7 @@
             android:layout_marginBottom="@dimen/gap"
             android:orientation="horizontal"
             android:weightSum="3">
+
             <Button
                 android:id="@+id/stopBtn"
                 style="@style/AppSecondaryButton"
@@ -223,6 +277,7 @@
                 android:layout_marginEnd="4dp"
                 android:text="STOP"
                 android:textColor="@color/status_fail" />
+
             <Button
                 android:id="@+id/repeatBtn"
                 style="@style/AppSecondaryButton"
@@ -232,6 +287,7 @@
                 android:layout_marginStart="4dp"
                 android:layout_marginEnd="4dp"
                 android:text="REPEAT" />
+
             <Button
                 android:id="@+id/sendBtn"
                 style="@style/AppPrimaryButton"
@@ -242,13 +298,14 @@
                 android:text="EXECUTE" />
         </LinearLayout>
 
-        <!-- Action Buttons Row 2 (SMPP, Triage, Clean, Guide) -->
+        <!-- Action Buttons Row 2 (SMPP, Triage) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/gap"
             android:orientation="horizontal"
             android:weightSum="2">
+
             <Button
                 android:id="@+id/smppBtn"
                 style="@style/AppSecondaryButton"
@@ -258,6 +315,7 @@
                 android:layout_marginEnd="4dp"
                 android:text="SMPP SEND"
                 android:textSize="12sp" />
+
             <Button
                 android:id="@+id/triageBtn"
                 style="@style/AppSecondaryButton"
@@ -269,12 +327,14 @@
                 android:textSize="12sp" />
         </LinearLayout>
 
+        <!-- Action Buttons Row 3 (Clean Raw, Modem Guide) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/gap"
             android:orientation="horizontal"
             android:weightSum="2">
+
             <Button
                 android:id="@+id/cleanBtn"
                 style="@style/AppSecondaryButton"
@@ -284,6 +344,7 @@
                 android:layout_marginEnd="4dp"
                 android:text="CLEAN RAW"
                 android:textSize="12sp" />
+
             <Button
                 android:id="@+id/guideBtn"
                 style="@style/AppSecondaryButton"
@@ -303,12 +364,14 @@
             android:orientation="vertical"
             android:padding="20dp"
             android:layout_marginBottom="@dimen/gutter">
+
             <TextView
                 style="@style/AppCaption"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="TELEMETRY_LOG"
                 android:letterSpacing="0.1" />
+
             <TextView
                 android:id="@+id/status"
                 android:layout_width="match_parent"
