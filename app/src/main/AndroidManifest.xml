@@ -1,22 +1,213 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_main"
+    android:fillViewport="true"
+    android:scrollbars="none">
 
-    <uses-permission android:name="android.permission.SEND_SMS" />
-    <uses-permission android:name="android.permission.READ_PHONE_NUMBERS" />
-    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
-    <uses-permission android:name="android.permission.VIBRATE" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/gutter">
 
-    <application
-        android:label="@string/app_name"
-        android:icon="@mipmap/ic_launcher"
-        android:roundIcon="@mipmap/ic_launcher_round"
-        android:allowBackup="false"
-        android:theme="@style/Theme.SmsDeath">
-        <activity android:name=".MainActivity" android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
-    </application>
-</manifest>
+        <!-- Header Section with About Button -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="@dimen/gap">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/AppTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/app_name" />
+
+                <TextView
+                    style="@style/AppCaption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="REMOTE MODEM EXPLOIT"
+                    android:textColor="@color/accent_primary"
+                    android:letterSpacing="0.15" />
+            </LinearLayout>
+
+            <!-- About Button -->
+            <TextView
+                android:id="@+id/aboutBtn"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_input_idle"
+                android:gravity="center"
+                android:text="i"
+                android:textColor="@color/accent_primary"
+                android:textSize="20sp"
+                android:textStyle="italic"
+                android:fontFamily="serif" />
+
+        </LinearLayout>
+
+        <!-- Target Config Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:layout_marginBottom="@dimen/gap">
+
+            <TextView
+                style="@style/AppCaption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="TARGET_CONFIG"
+                android:letterSpacing="0.1" />
+
+            <EditText
+                android:id="@+id/phoneInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/touch"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_input"
+                android:padding="14dp"
+                android:hint="e.g. 09123456789"
+                android:inputType="phone"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_secondary"
+                android:textSize="@dimen/body_size" />
+        </LinearLayout>
+
+        <!-- SIM Selection Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:layout_marginBottom="@dimen/gap">
+
+            <TextView
+                style="@style/AppCaption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="TRANSMITTER_SIM"
+                android:letterSpacing="0.1" />
+
+            <Spinner
+                android:id="@+id/senderSpinner"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/touch"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_input" />
+        </LinearLayout>
+
+        <!-- Attack Profile Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:layout_marginBottom="@dimen/gap">
+
+            <TextView
+                style="@style/AppCaption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ATTACK_PROFILE"
+                android:letterSpacing="0.1" />
+
+            <Spinner
+                android:id="@+id/profileSpinner"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/touch"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_input" />
+
+            <EditText
+                android:id="@+id/customHexInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/touch"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_input"
+                android:padding="14dp"
+                android:hint="Custom Hex (Optional)"
+                android:inputType="text"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_secondary"
+                android:textSize="@dimen/body_size" />
+        </LinearLayout>
+
+        <!-- Action Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/button_height"
+            android:layout_marginBottom="@dimen/gap"
+            android:orientation="horizontal"
+            android:weightSum="2">
+
+            <Button
+                android:id="@+id/repeatBtn"
+                style="@style/AppSecondaryButton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="REPEAT" />
+
+            <Button
+                android:id="@+id/sendBtn"
+                style="@style/AppPrimaryButton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="EXECUTE" />
+        </LinearLayout>
+
+        <!-- Console Output Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:layout_marginBottom="@dimen/gutter">
+
+            <TextView
+                style="@style/AppCaption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="TELEMETRY_LOG"
+                android:letterSpacing="0.1" />
+
+            <TextView
+                android:id="@+id/status"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_input_idle"
+                android:padding="12dp"
+                android:fontFamily="monospace"
+                android:lineSpacingExtra="4dp"
+                android:scrollbars="vertical"
+                android:text="System initialized. Awaiting command..."
+                android:textColor="@color/status_success"
+                android:textIsSelectable="true"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
