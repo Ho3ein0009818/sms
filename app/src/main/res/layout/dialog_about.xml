@@ -25,7 +25,7 @@
         style="@style/AppCaption"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="CRIMSON OBSIDIAN"
+        android:text="TEL: @HOS3IN"
         android:textColor="@color/accent_primary"
         android:letterSpacing="0.15"
         android:layout_marginTop="4dp"
